@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Janelle | Portfolio</title>
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <style>
+    :root {
+      --bg: #0d0a1a;              /* deep dark purple-black */
+      --card: #1a142b;            /* darker purple-gray card bg */
+      --text: #e9d8ff;            /* light lavender text */
+      --accent: #9f7aea;          /* main purple accent */
+      --accent-dark: #7c3aed;     /* deeper purple for hover/shadows */
+      --border: #9f7aea33;        /* subtle purple border */
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    header {
+      text-align: center;
+      padding: 5rem 1rem 3rem;
+    }
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      box-shadow: 0 0 25px rgba(159, 122, 234, 0.4);
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: 3.5rem;
+      background: linear-gradient(90deg, var(--accent), #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .section {
+      margin: 3rem 0;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      transition: all 0.35s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px rgba(159, 122, 234, 0.18);
+      border-color: var(--accent);
+    }
+    .title {
+      display: flex;
+      align-items: center;
+      font-size: 1.7rem;
+      margin-bottom: 1.3rem;
+      color: var(--accent);
+    }
+    .title i {
+      margin-right: 0.9rem;
+      font-size: 1.9rem;
+    }
+    .info p {
+      margin: 0.7rem 0;
+      font-size: 1.1rem;
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+    }
+    .skill-tag {
+      background: #2a1f45;
+      color: var(--accent);
+      padding: 0.7rem 1.4rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .skill-tag:hover {
+      background: var(--accent);
+      color: #0d0a1a;
+      transform: scale(1.06);
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.6rem;
+    }
+    .project-card {
+      background: #2a1f45;
+      border-radius: 16px;
+      padding: 1.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.35s;
+      border: 1px solid var(--border);
+    }
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(159, 122, 234, 0.2);
+    }
+    .project-card h3 {
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+    .explore {
+      color: #c4a1ff;
+      font-weight: bold;
+      margin-top: 1rem;
+      display: inline-block;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(13, 10, 26, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .modal-content {
+      background: var(--card);
+      margin: 8% auto;
+      padding: 2.8rem;
+      border: 1px solid var(--accent);
+      width: 90%;
+      max-width: 620px;
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.7);
+    }
+    .close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.8rem;
+      font-size: 2.8rem;
+      color: #aaa;
+      cursor: pointer;
+    }
+    .close:hover { color: var(--accent); }
+    .modal h2 {
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .modal ul {
+      list-style: none;
+      padding: 0;
+      margin: 1.2rem 0;
+    }
+    .modal ul li {
+      background: #21183a;
+      margin: 0.6rem 0;
+      padding: 0.7rem 1.2rem;
+      border-radius: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      color: #b19fff88;
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border);
+      margin-top: 5rem;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.6rem; }
+      .profile-img { width: 140px; height: 140px; }
+      .card { padding: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- Replace this src with your actual image URL or path -->
+    <!-- Examples: 
+         Online:    https://example.com/your-photo.jpg
+         Local/GitHub: images/profile.jpg  (upload to repo folder) 
+    -->
+    <img src="4.jpg" alt="Janelle" class="profile-img">
+    
+    <h1>Mharjorie E. Ribo</h1>
+    <p style="font-size:1.4rem; opacity:0.9; margin-top:0.5rem;">BS Information Technology | 3rd Year</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Personal Information -->
+    <div class="card section">
+      <div class="title"><i class="fas fa-user"></i> Personal Information</div>
+      <div class="info">
+        <p><strong>Name:</strong> Mharjorie E. Ribo</p>
+        <p><strong>Course:</strong> Bachelor of Science in Information Technology</p>
+        <p><strong>Year:</strong> 3rd Year College</p>
+      </div>
+    </div>
+
+    <!-- Career Objective -->
+    <div class="card section">
+      <div class="title"><i class="fas fa-rocket"></i> Career Objective</div>
+      <p>To become a skilled IT professional specializing in web and software development, creating innovative digital solutions while continuously enhancing my technical expertise.</p>
+    </div>
+
+    <!-- Skills -->
+    <div class="card section">
+      <div class="title"><i class="fas fa-tools"></i> Skills</div>
+      <div class="skills-grid">
+        <div class="skill-tag"><i class="fab fa-html5"></i> HTML & CSS</div>
+        <div class="skill-tag"><i class="fab fa-js"></i> JavaScript</div>
+        <div class="skill-tag"><i class="fas fa-laptop-medical"></i> Computer Troubleshooting</div>
+        <div class="skill-tag"><i class="fas fa-file-word"></i> Microsoft Office</div>
+        <div class="skill-tag"><i class="fas fa-users"></i> Team Collaboration</div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="card section">
+      <div class="title"><i class="fas fa-folder-open"></i> Projects</div>
+      <div class="projects-grid">
+        <div class="project-card" data-project="portfolio">
+          <h3>Personal Portfolio Website</h3>
+          <p>My online showcase built with HTML, CSS & JS.</p>
+          <div class="explore">Explore More →</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="card section">
+      <div class="title"><i class="fas fa-phone-alt"></i> Contact Information</div>
+      <div class="info">
+        <p><strong>Email:</strong> mharjorieribo@gmail.com</p>
+        <p><strong>Phone:</strong> 09302466820</p>
+    </div>
+
+  </div>
+
+  <!-- Modal -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <span class="close">×</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <h3>Technologies Used:</h3>
+      <ul id="modalTech"></ul>
+      <a id="modalLink" href="#" target="_blank" style="color:var(--accent); font-weight:bold; text-decoration:none; display:inline-block; margin-top:1rem;">View on GitHub →</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Mharjorie Ribo | All Rights Reserved
+  </footer>
+
+  <script>
+    // Fade in cards on scroll
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    cards.forEach(card => observer.observe(card));
+
+    // Modal functionality
+    const modal = document.getElementById('projectModal');
+    const closeBtn = document.querySelector('.close');
+
+    const projectsData = {
+      portfolio: {
+        title: "Personal Portfolio Website",
+        desc: "A responsive single-page portfolio showcasing my skills, projects, and contact info. Built to highlight my journey as an IT student.",
+        tech: ["HTML5", "CSS3", "JavaScript", "Font Awesome"],
+        link: "https://github.com/yourusername/portfolio"
+      },
+      "student-record": {
+        title: "Student Record Management System",
+        desc: "A web-based system to add, view, update, and delete student records. Uses local storage for persistence.",
+        tech: ["HTML", "CSS", "JavaScript", "LocalStorage"],
+        link: "https://github.com/yourusername/student-records"
+      },
+      calculator: {
+        title: "JavaScript Calculator",
+        desc: "Simple yet functional calculator supporting basic arithmetic operations with a clean interface.",
+        tech: ["JavaScript", "CSS Grid", "HTML"],
+        link: "https://github.com/yourusername/js-calculator"
+      }
+    };
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const key = card.getAttribute('data-project');
+        const proj = projectsData[key];
+        if (!proj) return;
+
+        document.getElementById('modalTitle').textContent = proj.title;
+        document.getElementById('modalDesc').textContent = proj.desc;
+
+        const techList = document.getElementById('modalTech');
+        techList.innerHTML = '';
+        proj.tech.forEach(t => {
+          const li = document.createElement('li');
+          li.textContent = t;
+          techList.appendChild(li);
+        });
+
+        const linkEl = document.getElementById('modalLink');
+        linkEl.href = proj.link;
+        linkEl.style.display = proj.link.includes('yourusername') ? 'none' : 'inline-block';
+
+        modal.style.display = 'block';
+      });
+    });
+
+    closeBtn.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+  </script>
+
+</body>
+</html>
